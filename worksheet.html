@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인쇄 활동지 · 내일의 일터</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { color: #202c29; background: #eef6f2; font: 15px/1.5 "Malgun Gothic", system-ui, sans-serif; }
+  body { max-width: 900px; margin: 0 auto; padding: 12px; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 8px 8px 16px; }
+  nav a { color: #1b6548; }
+  button { font: inherit; color: #193630; padding: 4px 10px; border: 1px solid #7e9e91; border-radius: 5px; background: white; cursor: pointer; }
+  .page { background: white; padding: clamp(14px, 4vw, 38px); border: 1px solid #c8d6d0; margin-bottom: 14px; }
+  h1 { font-size: 1.72rem; margin: 0; color: #173d31; }
+  h2 { font-size: 1.11rem; margin: 13px 0 4px; }
+  p { margin: 4px 0 8px; }
+  .details { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 12px; }
+  .fill { display: inline-block; min-width: 90px; height: 1em; border-bottom: 1px solid #6b7770; }
+  .line { min-height: 24px; border-bottom: 1px solid #9aa7a0; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 9px; table-layout: fixed; }
+  th, td { border: 1px solid #9aa7a0; text-align: left; padding: 4px 6px; overflow-wrap: anywhere; }
+  th { background: #eaf5ee; }
+  td.blank { height: 32px; }
+  small { display: block; margin: 4px 0 8px; }
+  .source { color: #364f44; font-size: .9em; }
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    :root { background: white; color: black; font-size: 11pt; }
+    body { max-width: none; padding: 0; }
+    nav { display: none; }
+    .page { border: 0; margin: 0; padding: 0; break-after: page; }
+    .page:last-child { break-after: auto; }
+    h1, .source { color: black; }
+    th { background: #eee; }
+    table, .field { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<nav aria-label="자료 이동">
+  <a href="#gf-app-game" data-gf-embedded-app="game">게임 열기</a>
+  <a href="#gf-app-teacher" data-gf-embedded-app="teacher">교사용 운영 안내</a>
+  <button type="button" onclick="window.print()">활동지 2장 인쇄</button>
+</nav>
+
+<article class="page" aria-labelledby="team-title">
+  <h1 id="team-title">내일의 일터 · 모둠 탐구 기록</h1>
+  <p>6학년 2학기 과학 · 과학과 나의 진로</p>
+  <div class="details"><span>모둠 기호 <span class="fill"></span></span><span>날짜 <span class="fill"></span></span><span>조작·기록·의견 확인 역할 <span class="fill"></span></span></div>
+
+  <div class="field">
+    <h2>1. 미래에 풀고 싶은 문제</h2>
+    <p>기상청 자료에 따르면 2024년 1~12월 전국 평균 폭염일수는 30.1일, 2026년 6~8월에는 21.5일입니다. 두 기록의 기간을 살피고 이 자료가 알려 주는 점과 학교에서 더 알아볼 점을 쓰세요.</p>
+    <div class="line"></div>
+    <p>누구에게 어떤 미래 문제가 생길까요? 이전 질문에서 바꾼 점과 우리 모둠이 살필 기준을 쓰세요.</p>
+    <div class="line"></div>
+  </div>
+
+  <div class="field">
+    <h2>2. 모형에서 두 번 시험하기</h2>
+    <table aria-label="모형 비교 기록">
+      <thead><tr><th scope="col">공통 조건</th><th scope="col">바꾼 것</th><th scope="col">결과 · 모형 칸</th><th scope="col">새로 든 질문</th></tr></thead>
+      <tbody><tr><td class="blank"></td><td></td><td></td><td></td></tr><tr><td class="blank"></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="field">
+    <h2>3. 교내 관찰 또는 현재 지역 자료 확인</h2>
+    <table aria-label="현장 증거 기록">
+      <thead><tr><th scope="col">기록 종류 · 출처</th><th scope="col">장소와 날짜·시간</th><th scope="col">관찰 방법</th><th scope="col">관찰값·단위</th></tr></thead>
+      <tbody><tr><td class="blank"></td><td></td><td></td><td></td></tr><tr><td class="blank"></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <small>예시 · 현장 관찰이나 실제 지역 관측 중 어떤 자료를 썼는지 표시하세요.</small>
+  </div>
+
+  <div class="field">
+    <h2>4. 함께 적용하고 다시 생각하기</h2>
+    <p>우리 계획과 그 근거</p><div class="line"></div>
+    <p>직접 만든 안내판이나 그늘길 지도를 사용해 본 친구의 의견</p><div class="line"></div>
+    <p>의견을 들은 뒤 바꾼 점, 과학이 도울 수 있는 점과 더 확인할 점</p><div class="line"></div>
+  </div>
+  <p class="source">관측 출처는 기상청 「2024년 연 기후특성」 붙임 5 및 「2026년 여름철 기후특성」 3쪽입니다.</p>
+</article>
+
+<article class="page" aria-labelledby="personal-title">
+  <h1 id="personal-title">내일의 일터 · 나의 과학과 진로</h1>
+  <p>6학년 2학기 과학 · 과학과 나의 진로</p>
+  <div class="details"><span>개인 기호 <span class="fill"></span></span><span>날짜 <span class="fill"></span></span></div>
+
+  <div class="field">
+    <h2>1. 다르게 일하는 두 사람</h2>
+    <p>탐험에서 방문한 두 일터를 골라, 일하는 사람의 행동과 관찰이나 도구가 돕는 일을 쓰세요.</p>
+    <table aria-label="직무 비교 기록">
+      <thead><tr><th scope="col">일터와 하는 일</th><th scope="col">관찰·도구·과학 원리</th><th scope="col">도움이 되는 결정</th></tr></thead>
+      <tbody><tr><td class="blank"></td><td></td><td></td></tr><tr><td class="blank"></td><td></td><td></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="field">
+    <h2>2. 내가 해 보고 싶은 일</h2>
+    <p>내가 바라는 일 또는 더 탐색하고 싶은 일</p><div class="line"></div>
+    <p>탐험에서 본 직업도 좋아요. 그 직업의 새 업무나 새로운 조건을 정하고, 할 행동과 필요한 관찰·도구·과학 원리, 그것이 돕는 결정을 써 보세요.</p>
+    <div class="line"></div><div class="line"></div>
+    <p>과학으로 알기 어려운 점이나 사람들과 결정할 점</p><div class="line"></div>
+  </div>
+
+  <div class="field">
+    <h2>3. 새로운 상황에 혼자 답하기</h2>
+    <p>같은 도서관의 두 후보지에서 같은 종류의 온도계로 13~14시 사이 가장 높은 기온을 기록했습니다.</p>
+    <table aria-label="도서관 장터 후보지 관측표">
+      <caption>도서관 장터 후보지 관측표 · 수업용 가상 자료</caption>
+      <thead><tr><th scope="col">관측 날짜</th><th scope="col">도서관 앞 광장(℃)</th><th scope="col">도서관 뒤 쉼터(℃)</th></tr></thead>
+      <tbody><tr><th scope="row">2026-08-07</th><td>34</td><td>32</td></tr><tr><th scope="row">2026-08-14</th><td>33</td><td>31</td></tr></tbody>
+    </table>
+    <p>다음 여름 도서관 장터에서 누구에게 어떤 문제가 생길 수 있나요? 표의 수치를 인용하고, 더 확인할 자료와 과학으로 도울 방법을 하나씩 쓰세요.</p>
+    <div class="line"></div><div class="line"></div><div class="line"></div>
+    <p>이 문제를 풀며 사용한 도움 □ 없음　□ 읽기 보조　□ 설명·힌트　□ 기타 <span class="fill"></span></p>
+  </div>
+
+  <div class="field">
+    <h2>4. 더 살펴보고 싶은 질문</h2>
+    <div class="line"></div>
+  </div>
+</article>
+<script>
+
+(() => {
+  'use strict';
+  const channel = "gf-deck10-embedded-apps-v1";
+  const routes = { 'index.html':'game', 'teacher.html':'teacher', 'worksheets.html':'worksheets' };
+  const send = (action, app) => parent.postMessage({ channel,action,app },'*');
+  let gallery;
+
+  function showImage(link) {
+    if (!gallery) {
+      gallery = document.createElement('dialog');
+      gallery.style.cssText = 'width:min(900px,calc(100% - 32px));max-height:calc(100% - 32px);padding:16px;border:1px solid #acb9dc;border-radius:12px;background:#fffcf6;color:#263657;overflow:auto';
+      const controls = document.createElement('div');
+      controls.style.cssText = 'display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px';
+      const caption = document.createElement('strong');
+      caption.id = 'gf-embedded-image-caption';
+      gallery.setAttribute('aria-labelledby',caption.id);
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = '원문 닫기';
+      close.onclick = () => gallery.close();
+      controls.append(caption,close);
+      const image = document.createElement('img');
+      image.style.cssText = 'display:block;width:100%;height:auto;margin:0';
+      gallery.append(controls,image);
+      document.body.append(gallery);
+    }
+    const label = link.textContent.trim() || '내장 원문 이미지';
+    gallery.querySelector('strong').textContent = label;
+    const image = gallery.querySelector('img');
+    image.alt = label;
+    image.src = link.getAttribute('href');
+    gallery.showModal();
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    const path = href.split(/[?#]/,1)[0].replace(/^\.\//,'');
+    const app = link.dataset.gfEmbeddedApp || routes[path];
+    if (app) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      send('open',app);
+    } else if (href.startsWith('data:image/')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showImage(link);
+    }
+  },true);
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('dialog[open]')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    send('close');
+  });
+})();
+
+</script></body>
+</html>
