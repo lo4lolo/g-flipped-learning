@@ -9506,6 +9506,7 @@ three/build/three.module.js:
     phase: () => phase, trial: () => trial, activePanel: () => ({name:selectedPanel,id:panelId}),
     goTo: site => { close(); map.toSite(site); }
   });
+  window.GF_CTX = context;
   map = window.GF_MAP.create($('#land'),$('#markers'),{ enter, near:renderNearby });
 
   window.village={map,team,phase:()=>phase,join(){classUnlocked=true;nav('class')},
@@ -9647,7 +9648,427 @@ three/build/three.module.js:
   });
 })();
 
-</script></body>
+</script><!-- gf-guide:start --><style id="gf-guide-css">/* G-Flipped 학생용 게임 · 처음 안내(튜토리얼)와 '지금 할 일' */
+.gf-flow{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px;max-width:430px}
+.gf-flow li{display:flex;gap:8px;align-items:baseline;background:#ffffffc9;border:1px solid #e3d6bf;border-radius:9px;padding:6px 9px;font-size:12.5px;line-height:1.45}
+.gf-flow b{flex:none;color:var(--blue-dark);font-size:13px}
+.gf-flow span{color:var(--muted)}
+.gf-flow-title{margin:14px 0 6px;font-size:12px;font-weight:800;color:var(--blue-dark)}
+.gf-tour-open{margin:0 0 6px;background:none;border:0;padding:0;color:var(--blue);font:inherit;font-size:13px;font-weight:800;text-decoration:underline;cursor:pointer}
+
+.gf-quest{margin-top:8px;border-top:1px dashed #c9d2ea;padding-top:7px}
+.gf-q-head{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:7px;width:100%;font-size:12px;font-weight:800;color:var(--blue-dark)}
+.gf-q-head:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.gf-q-bar{flex:1;height:7px;border-radius:9px;background:#e3e8f7;overflow:hidden}
+.gf-q-bar i{display:block;height:100%;background:#45a874;border-radius:9px;transition:width .4s}
+.gf-q-caret{font-size:11px;color:var(--muted)}
+.gf-q-now{margin-top:7px;background:#fff6d6;border:1px solid #f0cf6a;border-radius:9px;padding:8px 9px}
+.gf-q-now small{display:block;font-size:10.5px;font-weight:800;color:#9a6a00;letter-spacing:.02em}
+.gf-q-now strong{display:block;font-size:13.5px;line-height:1.35;margin-top:1px}
+.mission .gf-q-now p{margin:3px 0 7px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.gf-q-now .button.primary{animation:gfPulse 1.7s infinite}
+.gf-q-list{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:2px;max-height:min(260px,34vh);overflow:auto}
+.gf-q-list li{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;line-height:1.4;padding:3px 5px;border-radius:6px;cursor:pointer}
+.gf-q-list li:hover{background:#eef2ff}
+.gf-q-list li.done{color:#4f7a5f}
+.gf-q-list li.done .gf-q-t{text-decoration:line-through}
+.gf-q-list li.now{background:#fff6d6;font-weight:800}
+.gf-q-list em{font-style:normal;color:var(--muted);font-weight:600}
+.gf-ic{flex:none;width:15px;height:15px;margin-top:1px;border-radius:50%;border:2px solid #9aaad0;display:grid;place-items:center;font-size:9px;line-height:1;color:#fff;box-sizing:border-box}
+li.done .gf-ic{background:#45a874;border-color:#45a874}
+li.now .gf-ic{border-color:#e0a800;background:#ffdb73}
+.gf-q-finish{margin-top:7px;background:#e7f6ec;border:1px solid #9fd3b2;border-radius:9px;padding:8px 9px;font-size:12px;line-height:1.5}
+.gf-q-finish strong{display:block;font-size:13.5px;color:#2b7048}
+@keyframes gfPulse{0%{box-shadow:0 0 0 0 #ffb800aa}70%{box-shadow:0 0 0 9px #ffb80000}100%{box-shadow:0 0 0 0 #ffb80000}}
+@media (prefers-reduced-motion: reduce){.gf-q-now .button.primary{animation:none}}
+
+.gf-steps{display:flex;gap:4px;margin:0 0 9px;padding:0;list-style:none}
+.gf-steps li{flex:1;text-align:center;font-size:11px;font-weight:800;padding:5px 2px;border-radius:7px;background:#eef1fb;color:#8090b5;line-height:1.25}
+.gf-steps li.on{background:var(--blue);color:#fff}
+.gf-steps li.past{background:#dff2e6;color:#2f7a4c}
+.gf-hint{margin:0 0 11px;padding:8px 10px;border-left:5px solid #ffb800;background:#fff8e1;border-radius:7px;font-size:13px;font-weight:700;line-height:1.5;color:var(--ink)}
+.gf-hint ol{margin:2px 0 0;padding-left:19px;font-weight:600}
+.gf-next{margin-top:14px;padding:10px 11px;border:2px dashed #9aaad0;border-radius:10px;background:#f4f6ff}
+.gf-next small{display:block;font-weight:800;color:var(--blue)}
+.gf-next strong{display:block;margin:2px 0 7px;font-size:14px}
+
+#gfTour{position:fixed;inset:0;z-index:60}
+#gfTour[hidden]{display:none}
+.gf-tour-ring{position:fixed;border-radius:12px;box-shadow:0 0 0 4px #ffdb73,0 0 0 9999px rgba(18,28,58,.6);transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}
+.gf-tour-ring.center{box-shadow:0 0 0 9999px rgba(18,28,58,.6)}
+.gf-tour-card{position:fixed;width:min(370px,calc(100vw - 24px));background:#fffcf5;color:var(--ink);border-radius:14px;padding:15px 16px 12px;box-shadow:0 14px 44px #0007;border-top:7px solid #ffdb73;box-sizing:border-box;max-height:calc(100dvh - 24px);overflow:auto}
+.gf-tour-card .gf-k{font-size:12px;font-weight:800;color:var(--blue)}
+.gf-tour-card h3{margin:3px 0 7px;font-size:18px;line-height:1.35}
+.gf-tour-card p{font-size:14px;line-height:1.65;margin:0 0 7px}
+.gf-tour-card kbd{display:inline-block;min-width:18px;padding:0 5px;border:1px solid #9aaad0;border-bottom-width:3px;border-radius:5px;background:#fff;color:var(--blue-dark);margin:0 1px;font:inherit;font-size:12px;font-weight:800;text-align:center}
+.gf-chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 8px;font-size:12.5px;font-weight:800}
+.gf-chain span{background:#edf1ff;border:1px solid #c5cfec;border-radius:7px;padding:4px 7px;color:var(--blue-dark)}
+.gf-chain i{font-style:normal;color:#b08400}
+.gf-tour-btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;margin-top:11px}
+.gf-tour-btns .button{white-space:nowrap}
+.gf-tour-btns .gf-skip{margin-right:auto;background:none;border:0;padding:4px 2px;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+.gf-dots{display:flex;gap:4px;margin-right:6px}
+.gf-dots i{width:7px;height:7px;border-radius:50%;background:#d3daf0}
+.gf-dots i.on{background:var(--blue)}
+.icon-button.gf-tour-btn{background:#fff6d6;border-color:#e6c25a}
+@media (max-width:700px){
+  .gf-flow li{font-size:11.5px;padding:5px 8px}
+  .gf-q-list{max-height:24vh}
+  .gf-q-now strong{font-size:12.5px}
+  .gf-tour-card p{font-size:13.5px}
+  .icon-button.gf-tour-btn{padding:4px 7px}
+}
+</style><script>window.GF_STANDALONE_LINKS={"teacher": "teacher.html", "worksheets": "worksheet.html"};</script><script id="gf-guide">/* G-Flipped 학생용 게임 · 처음 안내(튜토리얼), '지금 할 일', 임무 진행 표시 */
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[ch]);
+  const ctx = () => window.GF_CTX;
+  const KEY = 'gf-guide-v1';
+  let mem = {};
+  try { mem = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { mem = {}; }
+  const remember = (k, v = true) => { mem[k] = v; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
+  const mobile = () => innerWidth <= 700;
+
+  /* ---------- 따로 열었을 때 교사 안내·기록지 링크 살리기 ---------- */
+  const LINKS = window.GF_STANDALONE_LINKS;
+  if (LINKS && window.parent === window) {
+    const routes = { 'teacher.html':'teacher', 'worksheets.html':'worksheets' };
+    window.addEventListener('click', e => {
+      const a = e.target.closest?.('a[href]');
+      if (!a) return;
+      const app = a.dataset.gfEmbeddedApp || routes[a.getAttribute('href')];
+      if (!app || !LINKS[app]) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      window.open(LINKS[app], '_blank', 'noopener');
+    }, true);
+  }
+
+  /* ---------- 할 일 목록 ---------- */
+  const ans = (stage, id) => c => c.profile().answers.some(a => a.stage === stage && a.taskId === id);
+  const QUESTS = {
+    pre: [
+      { label:'기상 자료실에서 폭염 자료 두 장 읽기', tip:'자료를 끝까지 읽고 ‘자료를 사전 수첩에 담기’를 누르면 끝나요.',
+        done:c => c.profile().observations.some(o => o.siteId === 'observatory'), go:['site','observatory'] },
+      { label:'기상 자료실 질문에 내 생각 답하기', tip:'보기 하나를 고르고, 왜 그렇게 생각했는지 내 말로 써요.',
+        done:ans('pre','car-source'), go:['site','observatory'] },
+      { label:'무대 제작 공방에서 가림막 질문 답하기', tip:'가림막의 효과만 보려면 무엇을 같게 두어야 할지 생각해 봐요.',
+        done:ans('pre','car-compare'), go:['site','fabric'] },
+      { label:'안내 부스에서 안내자의 과학 질문 답하기', tip:'축제 안내자가 무엇을 관찰하고 비교하는지 찾아봐요.',
+        done:ans('pre','car-role'), go:['site','route'] },
+      { label:'사전 수첩에 궁금한 문제와 해 보고 싶은 일 쓰기', tip:'별칭, 더 조사하고 싶은 문제, 해 보고 싶은 일을 쓰고 ‘나의 사전 수첩 저장’을 눌러요.',
+        done:c => { const p = c.profile(); return !!(p.question && p.career); }, go:['panel','personal'] },
+      { label:'기록 파일 내려받기', tip:'수업 때 다른 기기로 이어 하려면 파일로 가져가요. 같은 기기라면 자동으로 저장돼요.',
+        done:() => !!mem.exportIndividual, go:['panel','save'], optional:true },
+    ],
+    class: [
+      { label:'모둠 질문과 목표 정하기', tip:'누구의 어떤 어려움을 풀지, 무엇이 바뀌면 도움이 된 것인지 모둠이 함께 정해요.',
+        done:c => c.team().questions.length > 0, go:['panel','question'] },
+      { label:'나의 도움 고르고 새 자료로 혼자 다시 확인하기', tip:'각자 필요한 도움을 고르거나 넘긴 뒤, ‘새 단서가 있는 장소로’를 눌러 혼자 답해요.',
+        done:c => c.profile().answers.some(a => a.stage === 'check'), go:['panel','support'] },
+      { label:'일터에서 조건 하나 바꿔 보기', tip:'공연 마당·무대 제작 공방·안내 부스에서 ‘이렇게 바꿔 보기’를 눌러요. 운영 자원은 4칸이에요.',
+        done:c => { const w = c.team().work?.choice || {}; return c.team().experiments.length > 0 || Object.keys(c.initial).some(k => w[k] && w[k] !== c.initial[k]); },
+        go:['site','fabric'] },
+      { label:'마을 시험장에서 시험 두 번 기록하기', tip:'날씨나 배치 가운데 한 가지만 바꾸고, 예상을 쓴 뒤 ‘이 배치를 시험하고 기록하기’를 눌러요.',
+        count:c => `${Math.min(2, c.team().experiments.length)}/2`, done:c => c.team().experiments.length >= 2, go:['panel','sandbox'] },
+      { label:'두 시험을 나란히 놓고 견주기', tip:'무엇을 바꾸었고 결과가 어떻게 달라졌는지 모둠이 이야기해요.',
+        done:() => !!mem.compared, go:['panel','experiments'] },
+      { label:'교실에서 실제로 확인한 근거 남기기', tip:'천 바람 실험, 종이 안내도 따라가기, 친구 의견처럼 실제로 본 것을 적어요.',
+        done:c => c.team().field.length > 0, go:['panel','field'] },
+      { label:'모둠이 합의한 결과를 공동 지도에 적용하기', tip:'까닭과 친구 의견을 쓰고 모두 동의하면 마을 풍경이 바뀌어요.',
+        done:c => c.team().decisions.length > 0, go:['panel','apply'] },
+    ],
+  };
+  function quest(c, phase) {
+    if (phase !== 'transfer') return QUESTS[phase] || [];
+    const rows = (c.unit.transferTasks || []).map((t, i) => ({
+      label:i ? '관심 있는 일에서 과학을 쓰는 장면 설명하기' : '도서관 장터 관측표를 읽고 내 생각 쓰기',
+      tip:i ? '하고 싶은 일을 하나 골라, 실제로 할 행동과 쓰는 과학, 그 과학이 돕는 결정을 이어서 써요.' : '표의 수치를 들어 누가 어떤 어려움을 겪을지 쓰고, 더 확인할 자료도 적어요.',
+      done:ans('transfer', t.id), go:['task', `transfer:${t.id}`] }));
+    rows.push({ label:'개인 기록 내려받아 선생님께 내기', tip:'‘개인 기록 내려받기’로 파일을 저장해요.', done:() => !!mem.exportTransfer, go:['panel','transfer'], optional:true });
+    return rows;
+  }
+  const FINISH = {
+    pre:['사전 탐험을 모두 마쳤어요!', '수업 시간에 모둠과 함께 ‘본시 프로젝트’를 이어 가요. 오늘 쓴 질문을 모둠에 가져가요.', ['class','본시 프로젝트로']],
+    class:['모둠 프로젝트를 마쳤어요!', '마지막으로 ‘개인 전이’에서 혼자 새 상황에 답해 봐요.', ['transfer','개인 전이로']],
+    transfer:['모든 활동을 마쳤어요!', '수고했어요. 기록 파일을 선생님께 보내 주세요.', null],
+  };
+
+  function go(step) {
+    const c = ctx(); if (!c || !step) return;
+    const [kind, value] = step.go;
+    if (kind === 'site') {
+      const s = c.resolve(c.sites(), value);
+      if (s) { c.goTo(s); c.flash(`${s.name}(으)로 가는 중이에요. 도착하면 임무 창이 열려요.`); }
+    } else if (kind === 'task') c.openPanel('task', value);
+    else c.openPanel(value);
+  }
+
+  /* ---------- 화면의 '지금 할 일' 카드 ---------- */
+  let card, lastSig = '', lastPhase = null, prevDone = null;
+  function ensureCard() {
+    if (card && card.isConnected) return card;
+    const mission = $('.mission'); if (!mission) return null;
+    card = document.createElement('div');
+    card.id = 'gfQuest'; card.className = 'gf-quest';
+    mission.append(card);
+    card.addEventListener('click', e => {
+      const head = e.target.closest('.gf-q-head');
+      if (head) { remember('questOpen', !(mem.questOpen ?? !mobile())); lastSig = ''; tick(); return; }
+      const goBtn = e.target.closest('[data-gf-go]');
+      const li = e.target.closest('li[data-gf-i]');
+      const c = ctx(); if (!c) return;
+      const steps = quest(c, c.phase());
+      if (goBtn) go(steps[Number(goBtn.dataset.gfGo)]);
+      else if (li) go(steps[Number(li.dataset.gfI)]);
+    });
+    return card;
+  }
+  function states(c, steps) { return steps.map(s => { try { return !!s.done(c); } catch { return false; } }); }
+  function renderCard(c, phase, steps, st) {
+    const el = ensureCard(); if (!el) return;
+    const open = mem.questOpen ?? !mobile();
+    const total = steps.filter(s => !s.optional).length;
+    const doneN = steps.filter((s, i) => !s.optional && st[i]).length;
+    const nowI = st.findIndex(v => !v);
+    const mainDone = steps.every((s, i) => s.optional || st[i]);
+    let body;
+    if (mainDone && (nowI < 0 || steps[nowI].optional)) {
+      const [title, text, next] = FINISH[phase];
+      body = `<div class="gf-q-finish"><strong>${esc(title)}</strong>${esc(text)}` +
+        (nowI >= 0 ? `<div style="margin-top:6px"><button type="button" class="button" data-gf-go="${nowI}">${esc(steps[nowI].label)}</button></div>` : '') +
+        (next ? `<div style="margin-top:6px"><button type="button" class="button primary" data-action="phase" data-id="${next[0]}">${esc(next[1])}</button></div>` : '') + '</div>';
+    } else {
+      const s = steps[nowI];
+      body = `<div class="gf-q-now"><small>▶ 지금 할 일 ${nowI + 1}</small><strong>${esc(s.label)}${s.count ? ` <em>(${esc(s.count(c))})</em>` : ''}</strong><p>${esc(s.tip)}</p>` +
+        `<button type="button" class="button primary" data-gf-go="${nowI}">바로 가기 →</button></div>`;
+    }
+    const list = open ? `<ol class="gf-q-list" aria-label="할 일 목록">${steps.map((s, i) =>
+      `<li data-gf-i="${i}" class="${st[i] ? 'done' : i === nowI ? 'now' : ''}" title="누르면 바로 가요"><span class="gf-ic">${st[i] ? '✔' : ''}</span><span class="gf-q-t">${i + 1}. ${esc(s.label)}${s.optional ? ' <em>(필요할 때)</em>' : ''}${s.count && !st[i] ? ` <em>${esc(s.count(c))}</em>` : ''}</span></li>`).join('')}</ol>` : '';
+    el.innerHTML = `<button type="button" class="gf-q-head" aria-expanded="${open}"><span>할 일 ${doneN}/${total}</span><span class="gf-q-bar"><i style="width:${total ? Math.round(doneN / total * 100) : 0}%"></i></span><span class="gf-q-caret">${open ? '목록 접기 ▴' : '목록 펼치기 ▾'}</span></button>` + body + list;
+  }
+
+  /* ---------- 임무 창 안의 진행 표시와 다음 할 일 ---------- */
+  const STAGES = ['arrival','observe','act','result'];
+  const STAGE_LABEL = ['도착','자료 읽기','생각·바꿔 보기','결과 확인'];
+  function stageHint(stage, phase) {
+    if (stage === 'arrival') return '아래 파란 <b>‘임무 시작’</b> 버튼을 눌러요.';
+    if (stage === 'observe') return '자료를 끝까지 읽고 아래 파란 버튼을 눌러 다음으로 가요. ‘자료의 출처’를 누르면 원문도 볼 수 있어요.';
+    if (stage === 'act') return phase === 'pre' ? '<b>‘내 생각 답하기’</b>를 눌러 질문에 답해요.' : '바꿀 조건을 골라 <b>‘이렇게 바꿔 보기’</b>를 누르고, 결과를 확인해요.';
+    return phase === 'pre' ? '결과를 읽었으면 아래 <b>‘다음 할 일’</b>의 바로 가기를 누르거나, <b>‘탐험 계속하기’</b>로 지도에 돌아가요.' : '결과를 모둠이 함께 읽어요. <b>‘시험을 수첩에 기록하기’</b>로 남기거나 다른 배치를 더 시험해 봐요.';
+  }
+  const PANEL_HINTS = {
+    '우리의 질문과 목표':'모둠이 먼저 이야기한 뒤 칸을 모두 채우고, 맨 아래 <b>‘모둠 질문 저장’</b>을 눌러요.',
+    '마을 시험장':'① 어떤 날에 시험할지 고르고 ② 예상과 살필 점을 쓴 뒤 ③ <b>‘이 배치를 시험하고 기록하기’</b>를 눌러요. 다음 시험에서는 날씨나 배치 가운데 <b>한 가지만</b> 바꿔요.',
+    '두 시험 나란히 보기':'견줄 두 시험을 고르고 <b>‘나란히 보기’</b>를 눌러요. 무엇이 달라졌고 결과가 어떻게 바뀌었는지 모둠이 이야기해요.',
+    '교실에서 확인하기':'교실에서 실제로 실험·관찰·토의한 것을 칸마다 적고 <b>‘현장 근거 남기기’</b>를 눌러요.',
+    '함께 결정하기':'시험 두 개와 교실 근거를 고르고, 까닭과 친구 의견을 쓴 뒤 모두 동의하면 체크하고 <b>‘합의한 결과를 지도에 적용’</b>을 눌러요.',
+    '나의 도움과 사전 기록':'필요한 도움은 <b>‘이 도움 보기’</b>, 필요 없으면 <b>‘지금은 넘기기’</b>를 눌러요. 그다음 <b>‘새 단서가 있는 장소로’</b>를 눌러 혼자 답해요.',
+    '나의 사전 수첩':'아래 <b>‘모둠에 가져갈 질문’</b> 칸을 채우고 <b>‘나의 사전 수첩 저장’</b>을 눌러요. 위 장소 버튼을 누르면 그곳으로 걸어가요.',
+    '혼자 다시 해 보기':'<b>‘이 상황에 답하기’</b>를 눌러 두 문제에 답하고, 마지막에 <b>‘개인 기록 내려받기’</b>를 눌러요.',
+    '팀 탐구 수첩':'위에서부터 차례로 해요: 질문 정하기 → 마을 시험장 → 교실에서 확인 → 공동 지도에 적용.',
+  };
+  function decoratePanel() {
+    const body = $('#panel-body'); const c = ctx();
+    if (!body || !c || body.querySelector('.gf-steps, .gf-hint')) return;
+    const phase = c.phase();
+    const sec = body.querySelector('section[data-mission-stage]');
+    const answer = body.querySelector('form[data-form="answer"]');
+    if (sec && c.resolve(c.unit.sites, sec.dataset.missionSite)) {
+      const stage = sec.dataset.missionStage, idx = STAGES.indexOf(stage);
+      sec.insertAdjacentHTML('afterbegin', `<ol class="gf-steps" aria-label="임무 진행">${STAGE_LABEL.map((l, i) => `<li class="${i === idx ? 'on' : i < idx ? 'past' : ''}">${i < idx ? '✔ ' : ''}${l}</li>`).join('')}</ol><p class="gf-hint">${stageHint(stage, phase)}</p>`);
+      if (stage === 'result') appendNext(sec, c, phase);
+    } else if (answer) {
+      const stage = answer.querySelector('[name=stage]')?.value;
+      const steps = stage === 'transfer' ? '' : `<ol class="gf-steps" aria-label="임무 진행">${STAGE_LABEL.map((l, i) => `<li class="${i === 2 ? 'on' : i < 2 ? 'past' : ''}">${i < 2 ? '✔ ' : ''}${l}</li>`).join('')}</ol>`;
+      const hasOptions = !!answer.querySelector('input[type=radio]');
+      body.insertAdjacentHTML('afterbegin', steps + `<div class="gf-hint">이렇게 답해요<ol>${hasOptions ? '<li>알맞다고 생각하는 보기 <b>하나</b>를 골라요.</li>' : ''}<li>아래 칸에 <b>왜 그렇게 생각했는지</b> 내 말로 써요.</li><li>막히면 ‘힌트가 필요해요’를 눌러도 괜찮아요.</li><li>파란 <b>‘내 설명 기록하기’</b>를 누르면 끝!</li></ol></div>`);
+    } else {
+      const title = $('#panel-title')?.textContent || '';
+      if (title === '두 시험 나란히 보기' && body.querySelector('table')) remember('compared');
+      if (PANEL_HINTS[title]) body.insertAdjacentHTML('afterbegin', `<p class="gf-hint">${PANEL_HINTS[title]}</p>`);
+    }
+  }
+  function appendNext(sec, c, phase) {
+    const steps = quest(c, phase); const st = states(c, steps);
+    const i = st.findIndex(v => !v);
+    if (i < 0) return;
+    sec.insertAdjacentHTML('beforeend', `<div class="gf-next"><small>다음 할 일</small><strong>${esc(steps[i].label)}</strong><button type="button" class="button primary" data-gf-panel-go="${i}">바로 가기 →</button></div>`);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-gf-panel-go]');
+    if (b) { const c = ctx(); if (c) go(quest(c, c.phase())[Number(b.dataset.gfPanelGo)]); return; }
+    const ex = e.target.closest('[data-action="export"][data-id="individual"]');
+    if (ex) { const c = ctx(); remember(c?.phase() === 'transfer' ? 'exportTransfer' : 'exportIndividual'); }
+    setTimeout(tick, 60);
+  });
+  document.addEventListener('submit', () => setTimeout(tick, 80), true);
+
+  /* ---------- 처음 안내(튜토리얼) ---------- */
+  const CHAIN = '<div class="gf-chain"><span>걷기</span><i>→</i><span>장소 도착</span><i>→</i><span>자료 읽기</span><i>→</i><span>내 생각 답하기</span><i>→</i><span>수첩 쓰기</span></div>';
+  const TOURS = {
+    landing:[
+      { title:'이 게임은 세 부분으로 되어 있어요', text:'<p><b>① 사전 탐험</b> · 수업 전에 혼자 15분 동안 축제 마을을 돌며 자료를 읽고 질문에 답해요.</p><p><b>② 본시 프로젝트</b> · 수업 시간에 모둠이 한 기기로 함께해요. 선생님이 알려 주는 키워드로 들어가요.</p><p><b>③ 개인 전이</b> · 마지막에 혼자 새로운 상황에 답해요.</p><p>처음이라면 <b>‘사전 탐험 시작’</b>을 눌러요. 들어가면 자세한 안내가 이어져요.</p>' },
+    ],
+    pre:[
+      { title:'사전 탐험에 온 걸 환영해요!', text:'<p>축제를 준비하는 마을을 돌아다니며 <b>자료를 읽고, 질문에 답하고, 궁금한 점을 수첩에 남기는</b> 15분 활동이에요.</p>' + CHAIN + '<p>정답을 맞히는 시험이 아니에요. 내가 왜 그렇게 생각했는지가 가장 중요해요.</p>' },
+      { target:'#gfQuest', title:'‘지금 할 일’을 위에서부터 하나씩', text:'<p>노란 칸이 <b>지금 할 일</b>이에요. <b>‘바로 가기’</b>를 누르면 캐릭터가 그 장소로 걸어가고, 도착하면 임무 창이 열려요.</p><p>끝난 일에는 초록 ✔가 붙어요.</p>' },
+      { target:'#movement-pad', title:'직접 걸어 다녀도 돼요', text:'<p>키보드 <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 또는 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, 화면의 화살표를 누르고 있으면 걸어요. 바닥을 눌러도 그곳으로 가요.</p><p>빈 배경을 끌면 마을을 돌려 볼 수 있어요.</p>' },
+      { target:'.map-link', title:'장소 목록으로 바로 이동', text:'<p>여섯 장소의 이름이 나와요. 이름을 누르면 그곳으로 바로 찾아가요.</p>' },
+      { target:'#nearby', title:'가까이 가면 ‘살펴보기’', text:'<p>장소 가까이 가면 여기에 <b>‘살펴보기’</b> 버튼이 생겨요. 버튼이나 <kbd>E</kbd> 키를 누르면 임무가 열려요.</p><p>임무 창 위쪽의 진행 표시(도착 → 자료 읽기 → 생각 → 결과)를 보면 지금 어디쯤인지 알 수 있어요.</p>' },
+      { target:'#mission-actions [data-id="personal"]', title:'나의 사전 수첩', text:'<p>내가 본 장소와 답이 여기 모여요. 마지막에 <b>더 조사하고 싶은 문제</b>와 <b>해 보고 싶은 일</b>을 써서 모둠에 가져가요.</p>' },
+      { target:'[data-action="panel"][data-id="save"].icon-button', title:'기록은 자동 저장', text:'<p>이 브라우저에 자동으로 저장돼요. 다른 기기에서 이어 하려면 <b>‘기록 파일’</b>에서 내려받아요.</p><p>이 안내는 위쪽 <b>‘게임 방법’</b> 버튼으로 언제든 다시 볼 수 있어요.</p>' },
+      { title:'준비됐나요?', text:'<p>먼저 <b>기상 자료실</b>에서 폭염 자료를 읽어 봐요. 아래 버튼을 누르면 캐릭터가 출발해요.</p>', finish:'기상 자료실로 출발' },
+    ],
+    class:[
+      { title:'본시 프로젝트: 모둠이 함께해요', text:'<p>모둠이 한 기기를 함께 쓰며 <b>질문 정하기 → 게임에서 시험 → 교실에서 확인 → 함께 결정</b> 순서로 진행해요.</p><div class="gf-chain"><span>질문 정하기</span><i>→</i><span>조건 바꿔 시험</span><i>→</i><span>교실 실험·토의</span><i>→</i><span>지도에 적용</span></div><p>조작자·기록자·자료 검토자·방문객 대변인 역할을 첫 시험 뒤 한 자리씩 바꿔요.</p>' },
+      { target:'#gfQuest', title:'‘지금 할 일’을 따라가요', text:'<p>노란 칸의 <b>‘바로 가기’</b>를 누르면 필요한 창이나 장소로 이동해요. 다 끝난 일에는 ✔가 붙어요.</p>' },
+      { target:'#mission-actions [data-id="team"]', title:'팀 탐구 수첩', text:'<p>모둠의 질문과 목표, 시험 기록, 교실에서 확인한 근거, 함께 내린 결정이 모두 여기 모여요.</p>' },
+      { target:'#gfOpen', ifVisible:true, title:'나의 탐구 수첩(위쪽 버튼)', text:'<p>모둠 역할을 확인하고 바꾸며, 질문·근거·친구 의견·고친 점을 적는 개인 수첩이에요. 막히면 여기서 <b>‘교사 도움 요청’</b>이나 <b>‘맞춤 질문 받기’</b>를 눌러요.</p>' },
+      { target:'#mission-actions [data-id="sandbox"]', title:'마을 시험장', text:'<p>일터에서 바꾼 배치를 날씨를 골라 시험하고 기록해요. <b>한 번에 한 가지만</b> 바꿔야 무엇 때문에 달라졌는지 알 수 있어요.</p>' },
+      { target:'#mission-actions [data-id="support"]', title:'나의 도움', text:'<p>사전 탐험 기록을 보고 필요한 도움을 고르거나 넘길 수 있어요. 그다음 새 자료로 혼자 다시 확인해요.</p>' },
+      { target:'#inventory', title:'운영·제작 자원 4칸', text:'<p>가림막이나 시간 바꾸기에는 자원이 들어요. 4칸 안에서 어떤 배치가 좋을지 모둠이 의논해요.</p>' },
+      { title:'시작해 볼까요?', text:'<p>먼저 모둠이 <b>풀고 싶은 질문과 목표</b>를 정해요.</p>', finish:'모둠 질문 정하러 가기' },
+    ],
+    transfer:[
+      { title:'개인 전이: 혼자 해 봐요', text:'<p>이제 모둠 없이 <b>혼자</b> 새로운 상황에 답해요. 탐험에서 배운 것을 떠올려 내 말로 써요.</p><p>도움을 받았다면 솔직하게 표시하면 돼요. 점수를 깎는 게 아니라 다음 도움을 정하는 데 써요.</p>' },
+      { target:'#gfQuest', title:'두 가지 상황에 답해요', text:'<p>‘바로 가기’를 누르면 문제가 열려요. 다 쓰면 <b>‘개인 기록 내려받기’</b>로 파일을 저장해 선생님께 내요.</p>', finish:'첫 번째 상황 풀기' },
+    ],
+  };
+  let tourEl, tourSteps = [], tourI = 0, tourPhase = '';
+  function buildTour() {
+    if (tourEl) return;
+    tourEl = document.createElement('div');
+    tourEl.id = 'gfTour'; tourEl.hidden = true;
+    tourEl.innerHTML = '<div class="gf-tour-ring"></div><div class="gf-tour-card" role="dialog" aria-modal="true" aria-labelledby="gfTourTitle"><span class="gf-k"></span><h3 id="gfTourTitle"></h3><div class="gf-tour-text"></div><div class="gf-tour-btns"><button type="button" class="gf-skip">안내 건너뛰기</button><span class="gf-dots"></span><button type="button" class="button gf-prev">이전</button><button type="button" class="button primary gf-nextb">다음</button></div></div>';
+    document.body.append(tourEl);
+    tourEl.querySelector('.gf-skip').onclick = () => endTour(false);
+    tourEl.querySelector('.gf-prev').onclick = () => showTour(tourI - 1);
+    tourEl.querySelector('.gf-nextb').onclick = () => tourI >= tourSteps.length - 1 ? endTour(true) : showTour(tourI + 1);
+    window.addEventListener('keydown', e => {
+      if (tourEl.hidden) return;
+      e.stopImmediatePropagation();
+      if (e.key === 'Escape') { e.preventDefault(); endTour(false); }
+      else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); tourEl.querySelector('.gf-nextb').click(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); if (tourI > 0) showTour(tourI - 1); }
+      else if (e.key !== 'Tab') e.preventDefault();
+    }, true);
+    window.addEventListener('keyup', e => { if (!tourEl.hidden) e.stopImmediatePropagation(); }, true);
+    addEventListener('resize', () => { if (!tourEl.hidden) showTour(tourI); });
+  }
+  function visible(el) { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && !el.closest('[hidden]'); }
+  function showTour(i) {
+    tourI = Math.max(0, Math.min(i, tourSteps.length - 1));
+    const s = tourSteps[tourI];
+    const ring = tourEl.querySelector('.gf-tour-ring'), cardEl = tourEl.querySelector('.gf-tour-card');
+    tourEl.querySelector('.gf-k').textContent = `게임 방법 ${tourI + 1}/${tourSteps.length}`;
+    tourEl.querySelector('#gfTourTitle').textContent = s.title;
+    tourEl.querySelector('.gf-tour-text').innerHTML = s.text;
+    tourEl.querySelector('.gf-dots').innerHTML = tourSteps.map((_, k) => `<i class="${k === tourI ? 'on' : ''}"></i>`).join('');
+    tourEl.querySelector('.gf-prev').hidden = tourI === 0;
+    const last = tourI === tourSteps.length - 1;
+    tourEl.querySelector('.gf-nextb').textContent = last ? (s.finish || '시작하기') : '다음';
+    const target = s.target ? document.querySelector(s.target) : null;
+    if (visible(target)) {
+      const r = target.getBoundingClientRect(), pad = 6;
+      ring.className = 'gf-tour-ring';
+      Object.assign(ring.style, { left:`${r.left - pad}px`, top:`${r.top - pad}px`, width:`${r.width + pad * 2}px`, height:`${r.height + pad * 2}px` });
+      cardEl.style.visibility = 'hidden';
+      requestAnimationFrame(() => {
+        const cw = cardEl.offsetWidth, ch = cardEl.offsetHeight, vw = innerWidth, vh = innerHeight;
+        let top = r.bottom + 14;
+        if (top + ch > vh - 10) top = r.top - ch - 14;
+        if (top < 10) top = Math.max(10, Math.min(vh - ch - 10, r.top));
+        let left = Math.min(Math.max(10, r.left + r.width / 2 - cw / 2), vw - cw - 10);
+        if (top < r.bottom && top + ch > r.top) left = r.right + 14 + cw < vw ? r.right + 14 : Math.max(10, r.left - cw - 14);
+        Object.assign(cardEl.style, { left:`${left}px`, top:`${top}px`, visibility:'visible' });
+      });
+    } else {
+      ring.className = 'gf-tour-ring center';
+      Object.assign(ring.style, { left:'50%', top:'50%', width:'0px', height:'0px' });
+      cardEl.style.visibility = 'hidden';
+      requestAnimationFrame(() => {
+        Object.assign(cardEl.style, { left:`${(innerWidth - cardEl.offsetWidth) / 2}px`, top:`${Math.max(10, (innerHeight - cardEl.offsetHeight) / 2)}px`, visibility:'visible' });
+      });
+    }
+    tourEl.querySelector('.gf-nextb').focus({ preventScroll:true });
+  }
+  function startTour(phase) {
+    const steps = TOURS[phase]; if (!steps) return;
+    buildTour();
+    ctx()?.close();
+    if (phase !== 'landing') { mem.questOpen ??= !mobile(); lastSig = ''; tick(); }
+    tourSteps = steps.filter(st => !st.ifVisible || visible(document.querySelector(st.target))); tourPhase = phase;
+    tourEl.hidden = false;
+    showTour(0);
+  }
+  function endTour(finished) {
+    tourEl.hidden = true;
+    remember(`tour_${tourPhase}`);
+    const c = ctx();
+    if (finished && c && tourPhase !== 'landing' && c.phase() === tourPhase) {
+      const steps = quest(c, tourPhase); const st = states(c, steps);
+      const i = st.findIndex(v => !v);
+      if (i >= 0) go(steps[i]);
+    }
+  }
+
+  /* ---------- 첫 화면 안내와 '게임 방법' 버튼 ---------- */
+  function decorateLanding() {
+    const desc = document.querySelector('#unit-list');
+    if (desc && !$('.gf-flow')) {
+      desc.insertAdjacentHTML('afterend',
+        '<p class="gf-flow-title">이렇게 진행해요</p><ol class="gf-flow">' +
+        '<li><b>① 사전 탐험</b><span>수업 전 · 혼자 15분 · 자료를 읽고 질문에 답해요</span></li>' +
+        '<li><b>② 본시 프로젝트</b><span>수업 시간 · 모둠이 함께 · 선생님이 알려 주는 키워드로 들어가요(체험용 키워드 2026)</span></li>' +
+        '<li><b>③ 개인 전이</b><span>마지막 · 혼자 새 상황에 답해요 · 탐험을 시작하면 위쪽 탭에 있어요</span></li></ol>' +
+        '<button type="button" class="gf-tour-open">처음이라면? 게임 방법 보기</button>');
+      $('.gf-tour-open').onclick = () => startTour('landing');
+    }
+    const tools = $('.header-tools');
+    if (tools && !$('.gf-tour-btn')) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'icon-button gf-tour-btn'; b.textContent = '게임 방법';
+      b.setAttribute('aria-label', '게임 방법 안내 다시 보기');
+      b.onclick = () => { const c = ctx(); startTour(c ? c.phase() : 'landing'); };
+      const help = tools.querySelector('[data-id="help"]');
+      tools.insertBefore(b, help || tools.firstChild);
+    }
+  }
+
+  /* ---------- 주기적으로 상태 확인 ---------- */
+  function tick() {
+    const c = ctx(); if (!c) return;
+    const phase = c.phase();
+    if (phase !== lastPhase) {
+      lastPhase = phase; prevDone = null; lastSig = '';
+      if (phase !== 'landing' && !mem[`tour_${phase}`]) setTimeout(() => { if (ctx()?.phase() === phase && (!tourEl || tourEl.hidden)) startTour(phase); }, 450);
+    }
+    if (phase === 'landing') return;
+    const steps = quest(c, phase);
+    const st = states(c, steps);
+    const sig = phase + st.join('') + (mem.questOpen ?? '') + steps.map(s => s.count ? s.count(c) : '').join('');
+    if (sig !== lastSig) { lastSig = sig; renderCard(c, phase, steps, st); }
+    if (prevDone && prevDone.length === st.length) {
+      const newly = st.findIndex((v, i) => v && !prevDone[i]);
+      if (newly >= 0) {
+        const next = st.findIndex(v => !v);
+        c.flash(next >= 0 ? `잘했어요! ✔ ${steps[newly].label} · 다음 할 일: ${steps[next].label}` : `잘했어요! ✔ ${steps[newly].label}`);
+      }
+    }
+    prevDone = st;
+  }
+
+  function init() {
+    decorateLanding();
+    const body = $('#panel-body');
+    if (body) new MutationObserver(() => { decoratePanel(); }).observe(body, { childList:true });
+    setInterval(tick, 700);
+    tick();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script><!-- gf-guide:end --></body>
 </html>
 
 
